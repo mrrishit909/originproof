@@ -26,7 +26,7 @@ h1, h2 { font-family: var(--serif); font-weight: 600; line-height: 1.12; margin:
 h1 { font-size: clamp(30px, 4.4vw, 54px); }
 h2 { font-size: clamp(24px, 3vw, 34px); }
 
-.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(28px, 5vw, 64px) 0 clamp(28px, 5vw, 64px) clamp(16px, 4vw, 48px); }
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 48px); }
 .lede { font-size: 19px; max-width: 34em; margin: 20px 0; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin: 24px 0 12px; }
 .cta { display: inline-block; background: var(--navy); color: var(--white); text-decoration: none; padding: 14px 24px; min-height: 48px; font-weight: 700; border: 2px solid var(--navy); }
@@ -35,8 +35,8 @@ h2 { font-size: clamp(24px, 3vw, 34px); }
 .fine { font-size: 14px; color: var(--muted); max-width: 40em; }
 
 .sheet { margin: 0; min-width: 0; }
-.atlas { display: block; width: 100%; height: auto; border: 1px solid var(--navy); border-right: 0; box-shadow: 10px 12px 0 rgba(23, 48, 66, .08); }
-.sheet figcaption { font-size: 14px; color: var(--muted); padding: 10px clamp(16px, 4vw, 48px) 0 0; }
+.atlas { display: block; width: 100%; height: auto; border: 1px solid var(--navy); box-shadow: 10px 12px 0 rgba(23, 48, 66, .08); }
+.sheet figcaption { font-size: 14px; color: var(--muted); padding: 10px 0 0; }
 .paper { fill: var(--paper); } .gridline { fill: none; stroke: #ddd7c6; stroke-width: 1; } .frame { fill: none; stroke: var(--navy); stroke-width: 1; }
 .atlas text { font-family: var(--mono); font-size: 12px; fill: var(--navy); }
 .atlas .cap, .atlas .tier-label text { font-size: 11px; letter-spacing: .1em; fill: var(--forest); }
@@ -48,9 +48,10 @@ h2 { font-size: clamp(24px, 3vw, 34px); }
 .edge { fill: none; stroke: var(--forest); stroke-width: 2.5; } .arrowhead { fill: var(--forest); }
 .stem { fill: none; stroke: var(--navy); stroke-width: 1.5; }
 .doc rect { fill: var(--white); stroke: var(--navy); stroke-width: 1.25; transition: fill .2s, stroke .2s; }
-.doc.slot rect { fill: var(--paper); stroke-dasharray: 5 4; }
+.doc.slot > rect { fill: var(--paper); stroke-dasharray: 5 4; }
+.atlas .doc > text { font-size: 11px; } /* 12px ran under the finding pills */
 .flag rect { fill: var(--ochre-ink); } .atlas .flag text { fill: var(--white); font-size: 11px; font-weight: 700; text-anchor: middle; }
-[data-finding].is-on rect:first-child { fill: #f3e4bd; stroke: var(--ochre-ink); stroke-width: 2.5; }
+[data-finding].is-on > rect:first-child { fill: #f3e4bd; stroke: var(--ochre-ink); stroke-width: 2.5; }
 .atlas .k-doc { fill: var(--white); stroke: var(--navy); } .atlas .k-slot { fill: var(--paper); stroke: var(--navy); stroke-dasharray: 4 3; } .atlas .k-flag { fill: var(--ochre-ink); }
 .atlas .legend text { font-size: 11px; }
 
@@ -116,4 +117,4 @@ footer p { margin: 0; }
   .detail dl { grid-template-columns: 1fr; } .detail dd { margin-bottom: 6px; }
   .cta { display: block; text-align: center; width: 100%; }
 }
-@media (min-width: 760px) and (max-width: 1000px) { .hero { grid-template-columns: 1fr; padding-right: 0; } .hero-copy { padding-right: clamp(16px, 4vw, 48px); } }
+@media (min-width: 760px) and (max-width: 1000px) { .hero { grid-template-columns: 1fr; } }
